@@ -271,6 +271,18 @@ Returned wherever a row is returned:
 > when the user wants to remember something about an application. Does not
 > record contact (use log_contact) or change status (use update_status).
 
+### 2.7 `get_current_date`
+**Purpose:** Tell the model today's date so it can convert relative dates.
+
+No arguments. Read-only.
+
+**Success returns:** `{"ok": true, "today": "2026-12-18"}`
+
+**Description:**
+> Get today's date in YYYY-MM-DD format. Call this before using any date
+> argument when the user says a relative date such as "today", "yesterday",
+> "last Friday", or "in a week". Read-only.
+
 ---
 
 ## 3. Example requests and expected behavior
@@ -283,8 +295,9 @@ Returned wherever a row is returned:
 | "I got a rejection from Acme" | `update_status` (status=rejected) | Acme row rejected |
 | "Move Google to interviewing" (two Google rows) | none changed | model asks which role or uses ids |
 | "Show me my interviews" | `list_applications` (status=interviewing) | no data changed |
-| "I emailed Notion today, follow up in a week" | `log_contact` | last contact today, follow-up today+7 |
+| "I emailed Notion today, follow up in a week" | `get_current_date`, then `log_contact` | last contact today, follow-up today+7 |
 | "Note that Datadog's phone screen is Friday" | `add_note` | note appended |
 | "Mark Foo Corp as offer" (no such company) | `update_status` | not_found handled gracefully |
 | "Add Stripe backend engineer" (already exists) | `add_application` | duplicate error explained to user |
 | "Delete my Meta application" | none | no delete tool exists; model offers `withdrawn` |
+| "Add Linear, applied yesterday" | `get_current_date`, then `add_application` | row added with applied_date = yesterday's ISO date, status applied |
