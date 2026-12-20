@@ -57,7 +57,8 @@ def test_every_tool_has_a_real_description():
 
 def test_status_enum_is_in_the_schema():
     tool = next(t for t in list_tools() if t.name == "update_status")
-    schema_text = json.dumps(tool.inputSchema)
+    schema = getattr(tool, "input_schema", None) or tool.inputSchema
+    schema_text = json.dumps(schema)
     for status in ("applied", "interviewing", "offer", "rejected", "withdrawn"):
         assert status in schema_text
 
