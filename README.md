@@ -8,7 +8,7 @@ reliably Claude uses its tools.
 - [x] Design: schema and tool specification
 - [x] Database layer with unit tests (`src/db.py`)
 - [x] MCP server with 7 tools and protocol-level tests (`src/server.py`)
-- [ ] Claude Desktop integration
+- [x] Claude Desktop integration
 - [ ] Eval suite (30 cases, code graders, LLM judge)
 - [ ] CI with GitHub Actions
 

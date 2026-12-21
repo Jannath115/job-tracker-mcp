@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "job-tracker": {
+      "command": "/Users/<you>/job-tracker-mcp/.venv/bin/python",
+      "args": ["/Users/<you>/job-tracker-mcp/src/server.py"],
+      "env": {
+        "JOB_TRACKER_DB": "/Users/<you>/job-tracker-mcp/tracker.db"
+      }
+    }
+  }
+}
