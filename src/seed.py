@@ -40,6 +40,8 @@ def _iso(today, days):
 def seed(conn):
     today = db.get_today()
     conn.execute("DELETE FROM applications")
+    conn.execute("DELETE FROM applications")
+    conn.execute("DELETE FROM sqlite_sequence WHERE name = 'applications'")
     for company, role, status, applied, contact, follow, notes in SEED:
         conn.execute(
             "INSERT INTO applications (company, role, status, applied_date, "
