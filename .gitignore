@@ -6,3 +6,6 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 evals/results/*.json
+.ipynb_checkpoints/
+.ipynb_checkpoints/
+.ipynb_checkpoints/
